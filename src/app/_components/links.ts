@@ -2,6 +2,7 @@
 const PAINEL_URL = (process.env.NEXT_PUBLIC_PAINEL_URL ?? "https://painel.canalcnh.com.br").replace(/\/$/, "")
 
 export const LINKS = {
+  painel: PAINEL_URL,
   register: `${PAINEL_URL}/register`,
   login: `${PAINEL_URL}/login`,
   // TODO: trocar pelos links reais das lojas quando publicados.
