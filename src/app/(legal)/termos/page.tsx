@@ -29,7 +29,7 @@ export default function TermosPage() {
       <ul>
         <li>
           <strong>Plataforma:</strong> o conjunto de sistemas {LEGAL.siteName}, incluindo o site, o aplicativo
-          do aluno (&ldquo;Agenda CFC&rdquo;) e o painel de gestão.
+          do aluno (&ldquo;Canal CNH&rdquo;) e o painel de gestão.
         </li>
         <li>
           <strong>Aluno:</strong> pessoa que busca, agenda e acompanha aulas de direção pela plataforma.

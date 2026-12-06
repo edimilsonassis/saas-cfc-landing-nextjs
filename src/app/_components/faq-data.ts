@@ -17,7 +17,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   },
   {
     q: "Como o aluno encontra a minha escola?",
-    a: "Pelo app Agenda CFC, o aluno busca por localização (com GPS ou por cidade/região) e se conecta ao CFC ou instrutor mais próximo. Quanto mais completo o seu cadastro, mais fácil ele te acha.",
+    a: "Pelo app Canal CNH, o aluno busca por localização (com GPS ou por cidade/região) e se conecta ao CFC ou instrutor mais próximo. Quanto mais completo o seu cadastro, mais fácil ele te acha.",
   },
   {
     q: "Os dados da minha escola ficam separados de outras?",

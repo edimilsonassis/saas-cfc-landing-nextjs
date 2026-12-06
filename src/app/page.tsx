@@ -95,7 +95,7 @@ export default function HomePage() {
               Da matrícula à habilitação, tudo na palma da mão
             </h2>
             <p className="text-lg text-muted-foreground">
-              Baixe o app <strong className="text-foreground">Agenda CFC</strong>, encontre uma autoescola ou
+              Baixe o app <strong className="text-foreground">Canal CNH</strong>, encontre uma autoescola ou
               instrutor da sua região e conduza sua jornada sem papel e sem fila.
             </p>
           </div>
