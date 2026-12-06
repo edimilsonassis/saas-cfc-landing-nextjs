@@ -3,6 +3,7 @@ import { Building2, CalendarCheck, Smartphone, type LucideIcon } from "lucide-re
 import { AudienceCards } from "../_components/audience-cards"
 import { faqFor } from "../_components/faq-data"
 import { HERO_BACKGROUND, ProofStrip } from "../_components/hero"
+import { getLowestMonthlyPrice } from "../_components/landing-plans"
 import { Eyebrow, FaqSection, JsonLd, faqJsonLd } from "../_components/section"
 
 const FLOW: { icon: LucideIcon; title: string; text: string }[] = [
@@ -23,8 +24,12 @@ const FLOW: { icon: LucideIcon; title: string; text: string }[] = [
   },
 ]
 
-export default function HomePage() {
+// ISR: o menor preço (JSON-LD) vem da API (cache de 12 h).
+export const revalidate = 43200
+
+export default async function HomePage() {
   const faq = faqFor("home")
+  const lowestPrice = await getLowestMonthlyPrice()
 
   return (
     <>
@@ -39,7 +44,9 @@ export default function HomePage() {
               operatingSystem: "Web, Android, iOS",
               description:
                 "Plataforma de gestão para autoescolas (CFC) e instrutores autônomos, com app para o aluno encontrar e agendar aulas.",
-              offers: { "@type": "Offer", price: "149.90", priceCurrency: "BRL" },
+              ...(lowestPrice !== null && {
+                offers: { "@type": "AggregateOffer", lowPrice: lowestPrice.toFixed(2), priceCurrency: "BRL" },
+              }),
             },
             faqJsonLd(faq),
           ],

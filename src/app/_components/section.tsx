@@ -6,6 +6,7 @@ import { cn } from "@/utils/utils"
 import { AUDIENCE_HREF, AUDIENCE_ORDER, PERSONAS, TONE_CHIP, type Audience } from "./audiences"
 import { Faq } from "./faq"
 import { type FaqItem } from "./faq-data"
+import { type LandingPlan } from "./landing-plans"
 import { Pricing } from "./pricing"
 
 // Blocos reutilizados pela home e pelas páginas de cada público.
@@ -32,7 +33,10 @@ export function Feature({ icon: Icon, title, children }: { icon: LucideIcon; tit
   )
 }
 
-export function PlansSection({ text }: { text: string }) {
+/** Seção de planos; sem planos ativos (super-painel), a seção não é renderizada. */
+export function PlansSection({ text, plans }: { text: string; plans: LandingPlan[] }) {
+  if (plans.length === 0) return null
+
   return (
     <section id="planos" className="scroll-mt-20 border-t border-border bg-primary/[0.04] py-24">
       <div className="mx-auto max-w-6xl px-6 lg:px-10">
@@ -43,7 +47,7 @@ export function PlansSection({ text }: { text: string }) {
           </h2>
           <p className="text-lg text-muted-foreground">{text}</p>
         </div>
-        <Pricing />
+        <Pricing plans={plans} />
       </div>
     </section>
   )

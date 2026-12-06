@@ -2,9 +2,10 @@ import Link from "next/link"
 import { ShieldCheck } from "lucide-react"
 
 import { Brand } from "./brand"
+import { getCompany } from "./company"
 import { LINKS } from "./links"
 
-const COLUMNS: { title: string; links: [string, string][] }[] = [
+const columns = (contactHref: string): { title: string; links: [string, string][] }[] => [
   {
     title: "Produto",
     links: [
@@ -18,7 +19,7 @@ const COLUMNS: { title: string; links: [string, string][] }[] = [
     title: "Empresa",
     links: [
       ["Sobre", "#"],
-      ["Contato", "#"],
+      ["Contato", contactHref],
       ["Dúvidas", "/#faq"],
       ["Blog", "#"],
     ],
@@ -33,7 +34,12 @@ const COLUMNS: { title: string; links: [string, string][] }[] = [
   },
 ]
 
-export function SiteFooter() {
+// Contato vem dos dados da empresa no super-painel (cache de 12 h, ver api.ts).
+export async function SiteFooter() {
+  const company = await getCompany()
+  const contactEmail = company.email ?? company.privacyEmail
+  const COLUMNS = columns(contactEmail ? `mailto:${contactEmail}` : "/lgpd")
+
   return (
     <footer className="border-t border-border py-14">
       <div className="mx-auto grid max-w-6xl grid-cols-2 gap-10 px-6 md:grid-cols-4 lg:px-10">

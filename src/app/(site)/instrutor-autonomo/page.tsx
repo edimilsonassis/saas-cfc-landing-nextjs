@@ -5,6 +5,7 @@ import { CalendarDays, Coins, FileText, MapPin, ShieldCheck, Smartphone } from "
 import { Button } from "@/components/ui/button"
 import { faqFor } from "../../_components/faq-data"
 import { PersonaHero } from "../../_components/hero"
+import { getLandingPlans } from "../../_components/landing-plans"
 import { LINKS } from "../../_components/links"
 import {
   Eyebrow,
@@ -21,6 +22,9 @@ const TITLE = "Para o instrutor autônomo — sua própria escola, no seu nome"
 const DESCRIPTION =
   "Instrutor autônomo: tenha agenda, alunos, cobranças e contratos no seu nome, com a mesma estrutura de um CFC. Alunos te encontram pelo app. 14 dias grátis."
 
+// ISR: planos vêm da API (cache de 12 h).
+export const revalidate = 43200
+
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
@@ -34,14 +38,15 @@ const CARDS = [
   { icon: FileText, title: "Contrato profissional", text: "Gere contratos a partir do seu modelo e envie por e-mail. Passe seriedade desde a primeira aula." },
 ]
 
-export default function InstrutorAutonomoPage() {
+export default async function InstrutorAutonomoPage() {
   const faq = faqFor("autonomo")
+  const plans = await getLandingPlans("autonomo")
 
   return (
     <>
       <JsonLd data={{ "@context": "https://schema.org", ...faqJsonLd(faq) }} />
 
-      <PersonaHero audience="autonomo" />
+      <PersonaHero audience="autonomo" hideSecondary={plans.length === 0} />
 
       {/* ============ RECURSOS ============ */}
       <section id="recursos" className="scroll-mt-20 py-24">
@@ -84,7 +89,7 @@ export default function InstrutorAutonomoPage() {
         </div>
       </section>
 
-      <PlansSection text="Os mesmos planos do CFC — comece com 14 dias grátis, sem cartão. Cancele quando quiser." />
+      <PlansSection plans={plans} text="Planos pensados para quem dá aula por conta própria. Comece com 14 dias grátis, sem cartão." />
 
       <FaqSection items={faq} title="Dúvidas de quem dá aula por conta própria" />
 

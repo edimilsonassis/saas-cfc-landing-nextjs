@@ -5,6 +5,7 @@ import { CalendarDays, FileText, LayoutDashboard, Users, Wallet } from "lucide-r
 import { Button } from "@/components/ui/button"
 import { faqFor } from "../../_components/faq-data"
 import { PersonaHero } from "../../_components/hero"
+import { getLandingPlans } from "../../_components/landing-plans"
 import { LINKS } from "../../_components/links"
 import {
   Eyebrow,
@@ -21,6 +22,9 @@ const TITLE = "Para o CFC — gestão completa da sua autoescola"
 const DESCRIPTION =
   "Agenda sem conflito, alunos, instrutores, contratos e financeiro do seu CFC em um só painel, com app para aluno e instrutor. Teste 14 dias grátis, sem cartão."
 
+// ISR: planos vêm da API (cache de 12 h).
+export const revalidate = 43200
+
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
@@ -28,14 +32,15 @@ export const metadata: Metadata = {
   openGraph: { url: "/cfc", title: TITLE, description: DESCRIPTION },
 }
 
-export default function CfcPage() {
+export default async function CfcPage() {
   const faq = faqFor("cfc")
+  const plans = await getLandingPlans("cfc")
 
   return (
     <>
       <JsonLd data={{ "@context": "https://schema.org", ...faqJsonLd(faq) }} />
 
-      <PersonaHero audience="cfc" />
+      <PersonaHero audience="cfc" hideSecondary={plans.length === 0} />
 
       {/* ============ RECURSOS ============ */}
       <section id="recursos" className="scroll-mt-20 py-24">
@@ -59,9 +64,11 @@ export default function CfcPage() {
               <Button asChild size="lg" className="h-12 rounded-4xl px-6">
                 <Link href={LINKS.register}>Testar 14 dias grátis</Link>
               </Button>
-              <Button asChild variant="outline" size="lg" className="h-12 rounded-4xl px-6">
-                <a href="#planos">Ver planos</a>
-              </Button>
+              {plans.length > 0 && (
+                <Button asChild variant="outline" size="lg" className="h-12 rounded-4xl px-6">
+                  <a href="#planos">Ver planos</a>
+                </Button>
+              )}
             </div>
           </div>
 
@@ -125,7 +132,7 @@ export default function CfcPage() {
         </div>
       </section>
 
-      <PlansSection text="Comece com 14 dias grátis, sem cartão. Cancele quando quiser." />
+      <PlansSection plans={plans} text="Comece com 14 dias grátis, sem cartão. Cancele quando quiser." />
 
       <FaqSection items={faq} title="Dúvidas de quem tem autoescola" />
 

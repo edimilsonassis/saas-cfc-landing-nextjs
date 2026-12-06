@@ -9,8 +9,11 @@ WORKDIR /app
 RUN npm install -g bun
 ARG NEXT_PUBLIC_SITE_URL
 ARG NEXT_PUBLIC_PAINEL_URL
+# API lida no build (planos da landing); não vai para o bundle do cliente.
+ARG API_URL
 ENV NEXT_PUBLIC_SITE_URL=$NEXT_PUBLIC_SITE_URL
 ENV NEXT_PUBLIC_PAINEL_URL=$NEXT_PUBLIC_PAINEL_URL
+ENV API_URL=$API_URL
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 RUN bun run build

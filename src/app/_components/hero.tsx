@@ -39,7 +39,7 @@ export function ProofStrip() {
 }
 
 /** Hero das páginas dedicadas (/aluno, /cfc, /instrutor-autonomo). */
-export function PersonaHero({ audience }: { audience: Audience }) {
+export function PersonaHero({ audience, hideSecondary = false }: { audience: Audience; hideSecondary?: boolean }) {
   const p = PERSONAS[audience]
   const PersonaIcon = p.icon
 
@@ -64,9 +64,11 @@ export function PersonaHero({ audience }: { audience: Audience }) {
                 <ArrowRight className="size-4.5" />
               </Link>
             </Button>
-            <Button asChild variant="outline" size="lg" className="h-12 rounded-4xl px-6 text-[15px]">
-              <Link href={p.cta2Href}>{p.cta2Label}</Link>
-            </Button>
+            {!hideSecondary && (
+              <Button asChild variant="outline" size="lg" className="h-12 rounded-4xl px-6 text-[15px]">
+                <Link href={p.cta2Href}>{p.cta2Label}</Link>
+              </Button>
+            )}
           </div>
 
           <div className="mt-7 flex flex-wrap gap-x-6 gap-y-2">

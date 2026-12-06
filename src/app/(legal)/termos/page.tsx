@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 
-import { LegalShell } from "../../_components/legal"
+import { getCompany } from "../../_components/company"
+import { LegalShell, MailLink } from "../../_components/legal"
 import { LEGAL } from "../../_components/legal-data"
 
 export const metadata: Metadata = {
@@ -10,7 +11,12 @@ export const metadata: Metadata = {
   alternates: { canonical: "/termos" },
 }
 
-export default function TermosPage() {
+// ISR: dados da empresa vêm da API (cache de 12 h).
+export const revalidate = 43200
+
+export default async function TermosPage() {
+  const company = await getCompany()
+
   return (
     <LegalShell
       title="Termos de Uso"
@@ -18,8 +24,9 @@ export default function TermosPage() {
     >
       <h2>1. Aceitação dos termos</h2>
       <p>
-        Estes Termos de Uso (&ldquo;Termos&rdquo;) constituem um contrato entre você e {LEGAL.controllerName}
-        , inscrita no CNPJ sob o nº {LEGAL.cnpj} (&ldquo;{LEGAL.siteName}&rdquo;, &ldquo;nós&rdquo;),
+        Estes Termos de Uso (&ldquo;Termos&rdquo;) constituem um contrato entre você e {company.controllerName}
+        {company.document && <>, inscrita no {company.documentType} sob o nº {company.document}</>}{" "}
+        (&ldquo;{LEGAL.siteName}&rdquo;, &ldquo;nós&rdquo;),
         responsável pela plataforma {LEGAL.siteName}. Ao acessar ou utilizar a plataforma, o aplicativo ou o
         painel, você declara ter lido, compreendido e aceitado estes Termos e a nossa{" "}
         <a href="/privacidade">Política de Privacidade</a>. Se não concordar, não utilize os serviços.
@@ -149,7 +156,7 @@ export default function TermosPage() {
       <h2>13. Contato</h2>
       <p>
         Dúvidas sobre estes Termos podem ser enviadas para{" "}
-        <a href={`mailto:${LEGAL.privacyEmail}`}>{LEGAL.privacyEmail}</a>.
+        <MailLink email={company.privacyEmail} />.
       </p>
     </LegalShell>
   )

@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 
-import { LegalShell, ContactCard } from "../../_components/legal"
+import { getCompany } from "../../_components/company"
+import { ContactCard, LegalShell, MailLink } from "../../_components/legal"
 import { LEGAL } from "../../_components/legal-data"
 
 export const metadata: Metadata = {
@@ -10,7 +11,12 @@ export const metadata: Metadata = {
   alternates: { canonical: "/lgpd" },
 }
 
-export default function LgpdPage() {
+// ISR: dados da empresa vêm da API (cache de 12 h).
+export const revalidate = 43200
+
+export default async function LgpdPage() {
+  const company = await getCompany()
+
   return (
     <LegalShell
       title="LGPD e seus direitos"
@@ -73,7 +79,7 @@ export default function LgpdPage() {
 
       <h2>Como exercer seus direitos</h2>
       <p>
-        Envie sua solicitação para <a href={`mailto:${LEGAL.dpoEmail}`}>{LEGAL.dpoEmail}</a>, identificando-se e
+        Envie sua solicitação para <MailLink email={company.dpoEmail} />, identificando-se e
         descrevendo o pedido. Poderemos solicitar informações adicionais para confirmar sua identidade e
         proteger seus dados. Responderemos no menor prazo possível, observados os prazos e limites legais.
       </p>
@@ -99,7 +105,7 @@ export default function LgpdPage() {
         .
       </p>
 
-      <ContactCard />
+      <ContactCard company={company} />
     </LegalShell>
   )
 }

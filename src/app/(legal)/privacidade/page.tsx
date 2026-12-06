@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 
-import { LegalShell, ContactCard } from "../../_components/legal"
+import { getCompany } from "../../_components/company"
+import { ContactCard, ControllerIdentity, LegalShell } from "../../_components/legal"
 import { LEGAL } from "../../_components/legal-data"
 
 export const metadata: Metadata = {
@@ -10,7 +11,12 @@ export const metadata: Metadata = {
   alternates: { canonical: "/privacidade" },
 }
 
-export default function PrivacidadePage() {
+// ISR: dados da empresa vêm da API (cache de 12 h).
+export const revalidate = 43200
+
+export default async function PrivacidadePage() {
+  const company = await getCompany()
+
   return (
     <LegalShell
       title="Política de Privacidade"
@@ -18,8 +24,8 @@ export default function PrivacidadePage() {
     >
       <h2>1. Quem é o controlador</h2>
       <p>
-        O tratamento de dados descrito nesta Política é realizado por {LEGAL.controllerName}, CNPJ{" "}
-        {LEGAL.cnpj}, com sede em {LEGAL.address} (&ldquo;{LEGAL.siteName}&rdquo;). Nosso Encarregado pelo
+        O tratamento de dados descrito nesta Política é realizado por <ControllerIdentity company={company} />{" "}
+        (&ldquo;{LEGAL.siteName}&rdquo;). Nosso Encarregado pelo
         Tratamento de Dados (DPO) está indicado ao final desta página.
       </p>
 
@@ -157,7 +163,7 @@ export default function PrivacidadePage() {
         canais da plataforma, e a data de última atualização será revista no topo desta página.
       </p>
 
-      <ContactCard />
+      <ContactCard company={company} />
     </LegalShell>
   )
 }
