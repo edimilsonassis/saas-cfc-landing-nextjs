@@ -4,14 +4,14 @@ import { useState } from "react"
 import { ChevronDown } from "lucide-react"
 
 import { cn } from "@/utils/utils"
-import { FAQ_ITEMS } from "./faq-data"
+import type { FaqItem } from "./faq-data"
 
-export function Faq() {
+export function Faq({ items }: { items: FaqItem[] }) {
   const [open, setOpen] = useState(0)
 
   return (
     <div>
-      {FAQ_ITEMS.map((item, i) => {
+      {items.map((item, i) => {
         const isOpen = open === i
         return (
           <div key={item.q} className="border-b border-border">

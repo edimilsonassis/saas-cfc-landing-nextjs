@@ -4,12 +4,12 @@ import { Button } from "@/components/ui/button"
 import { Brand } from "./brand"
 import { LINKS } from "./links"
 
-// Links de seção apontam para a home (`/#...`) para funcionarem também nas páginas legais.
+// Cada público tem página própria; "Planos" fica na página do CFC.
 const NAV = [
-  { href: "/#alunos", label: "Para alunos" },
-  { href: "/#cfcs", label: "Para CFCs" },
-  { href: "/#autonomos", label: "Instrutor autônomo" },
-  { href: "/#planos", label: "Planos" },
+  { href: "/aluno", label: "Para alunos" },
+  { href: "/cfc", label: "Para CFCs" },
+  { href: "/instrutor-autonomo", label: "Instrutor autônomo" },
+  { href: "/cfc#planos", label: "Planos" },
   { href: "/#faq", label: "Dúvidas" },
 ]
 
@@ -26,9 +26,9 @@ export function SiteHeader() {
         </Link>
         <nav className="hidden items-center gap-7 lg:flex">
           {NAV.map((n) => (
-            <a key={n.href} href={n.href} className="text-[14.5px] font-medium text-foreground/70 transition-colors hover:text-primary">
+            <Link key={n.href} href={n.href} className="text-[14.5px] font-medium text-foreground/70 transition-colors hover:text-primary">
               {n.label}
-            </a>
+            </Link>
           ))}
         </nav>
         <div className="flex items-center gap-2.5">

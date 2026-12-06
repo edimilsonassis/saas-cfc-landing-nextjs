@@ -8,10 +8,10 @@ const COLUMNS: { title: string; links: [string, string][] }[] = [
   {
     title: "Produto",
     links: [
-      ["Para alunos", "/#alunos"],
-      ["Para CFCs", "/#cfcs"],
-      ["Instrutor autônomo", "/#autonomos"],
-      ["Planos", "/#planos"],
+      ["Para alunos", "/aluno"],
+      ["Para CFCs", "/cfc"],
+      ["Instrutor autônomo", "/instrutor-autonomo"],
+      ["Planos", "/cfc#planos"],
     ],
   },
   {
