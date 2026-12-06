@@ -11,8 +11,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/privacidade" },
 }
 
-// ISR: dados da empresa vêm da API (cache de 12 h).
-export const revalidate = 43200
+// ISR: dados da empresa vêm da API (revalida na hora via webhook, fallback 5 min).
+export const revalidate = 300
 
 export default async function PrivacidadePage() {
   const company = await getCompany()

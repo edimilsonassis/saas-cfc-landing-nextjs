@@ -22,8 +22,8 @@ const TITLE = "Para o instrutor autônomo — sua própria escola, no seu nome"
 const DESCRIPTION =
   "Instrutor autônomo: tenha agenda, alunos, cobranças e contratos no seu nome, com a mesma estrutura de um CFC. Alunos te encontram pelo app. 14 dias grátis."
 
-// ISR: planos vêm da API (cache de 12 h).
-export const revalidate = 43200
+// ISR: planos vêm da API (revalida na hora via webhook, fallback 5 min).
+export const revalidate = 300
 
 export const metadata: Metadata = {
   title: TITLE,

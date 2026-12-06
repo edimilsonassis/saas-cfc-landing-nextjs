@@ -22,8 +22,8 @@ const TITLE = "Para o CFC — gestão completa da sua autoescola"
 const DESCRIPTION =
   "Agenda sem conflito, alunos, instrutores, contratos e financeiro do seu CFC em um só painel, com app para aluno e instrutor. Teste 14 dias grátis, sem cartão."
 
-// ISR: planos vêm da API (cache de 12 h).
-export const revalidate = 43200
+// ISR: planos vêm da API (revalida na hora via webhook, fallback 5 min).
+export const revalidate = 300
 
 export const metadata: Metadata = {
   title: TITLE,

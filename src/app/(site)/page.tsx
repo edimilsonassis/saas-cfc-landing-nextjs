@@ -24,8 +24,8 @@ const FLOW: { icon: LucideIcon; title: string; text: string }[] = [
   },
 ]
 
-// ISR: o menor preço (JSON-LD) vem da API (cache de 12 h).
-export const revalidate = 43200
+// ISR: o menor preço (JSON-LD) vem da API (revalida na hora via webhook, fallback 5 min).
+export const revalidate = 300
 
 export default async function HomePage() {
   const faq = faqFor("home")

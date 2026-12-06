@@ -1,5 +1,5 @@
 // Dados da empresa dona do CanalCNH (controlador dos dados na LGPD), cadastrados no super-painel
-// em Configurações → Dados da empresa. Cache de 12 h (ISR): ver api.ts.
+// em Configurações → Dados da empresa. ISR com revalidação sob demanda: ver api.ts.
 
 import { fetchPublic } from "./api"
 

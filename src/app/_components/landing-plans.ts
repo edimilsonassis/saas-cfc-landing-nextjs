@@ -1,5 +1,5 @@
 // Planos exibidos na landing, gerenciados no super-painel ("Planos da landing").
-// Cache de 12 h (ISR): ver api.ts.
+// ISR com revalidação sob demanda: ver api.ts.
 
 import { fetchPublic } from "./api"
 import type { Audience } from "./audiences"

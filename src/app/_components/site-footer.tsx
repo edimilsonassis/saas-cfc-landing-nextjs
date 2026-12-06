@@ -34,7 +34,7 @@ const columns = (contactHref: string): { title: string; links: [string, string][
   },
 ]
 
-// Contato vem dos dados da empresa no super-painel (cache de 12 h, ver api.ts).
+// Contato vem dos dados da empresa no super-painel (revalida na hora via webhook, fallback 5 min, ver api.ts).
 export async function SiteFooter() {
   const company = await getCompany()
   const contactEmail = company.email ?? company.privacyEmail
